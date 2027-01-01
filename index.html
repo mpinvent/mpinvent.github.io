@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT | Decay Chain: https://github.com/mpinvent/decay-chain-ui | If you reuse this code or its ideas, please reference Decay Chain. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decay Chain</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/iceland-latin-400-normal-DW9-sS-R.woff2" />
+    <script type="module" crossorigin src="/assets/index-xdIsBNl4.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+    <link rel="modulepreload" crossorigin href="/assets/utils-Bpv4vmSW.js">
+    <link rel="modulepreload" crossorigin href="/assets/localBatchGatewayRequest-C-nYwUgt.js">
+    <link rel="modulepreload" crossorigin href="/assets/secp256k1-CI8qJTYg.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DpJaSKa8.css">
+  </head>
+  <body>
+    <!-- Shown until React mounts and replaces #root's contents (the dev server loads many modules on a cold start). -->
+    <div id="root">
+      <style>
+        @font-face { font-family: 'IcelandSplash'; font-display: block; src: url('/assets/iceland-latin-400-normal-DW9-sS-R.woff2') format('woff2'); }
+        #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+          font-family: 'IcelandSplash', 'Iceland', sans-serif; font-size: 28px; letter-spacing: 1px; color: #ddd;
+          background: radial-gradient(circle at 50% 42%, #23262f 0%, #171920 55%, #101116 100%); }
+        #splash svg { width: 140px; height: 140px; color: #b96060; }
+        #splash .spools { transform-origin: 80px 80px; animation: splash-spin 8s linear infinite; }
+        @keyframes splash-spin { to { transform: rotate(360deg); } }
+      </style>
+      <div id="splash" role="status" aria-label="Loading">
+        <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="80" cy="80" r="38" opacity="0.2" />
+          <g class="spools">
+            <g id="spool"><line x1="80" y1="16" x2="80" y2="42" stroke-width="11" stroke-linecap="butt" /><line x1="73" y1="16" x2="87" y2="16" stroke-width="7" /><line x1="73" y1="42" x2="87" y2="42" stroke-width="7" /></g>
+            <use href="#spool" transform="rotate(60 80 80)" />
+            <use href="#spool" transform="rotate(120 80 80)" />
+            <use href="#spool" transform="rotate(180 80 80)" />
+            <use href="#spool" transform="rotate(240 80 80)" />
+            <use href="#spool" transform="rotate(300 80 80)" />
+          </g>
+          <circle cx="80" cy="80" r="9" fill="currentColor" stroke="none" />
+        </svg>
+        Decay Chain
+      </div>
+    </div>
+  </body>
+</html>
