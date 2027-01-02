@@ -1,0 +1,1157 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT | Decay Chain: https://github.com/mpinvent/decay-chain | If you reuse this code or its ideas, please reference Decay Chain. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decay Chain: Binding Self-Interest to Collective Interest</title>
+<style>
+/* Layout: a single A4 sheet on a viewer-grey ground; print splits it into real pages. Deliberately one (paper) theme. */
+:root {
+  color-scheme: light;
+  --ink: #111111;
+  --ink-2: #444444;
+  --ink-3: #777777;
+  --rule: #000000;
+  --hair: #bdbdbd;
+  --paper: #ffffff;
+  --ground: #5f6266;
+  --serif: "Cambria", "Times New Roman", Times, Georgia, serif;
+}
+
+html { background: var(--ground); }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.45;
+  padding-inline: 16px;
+  padding-block: 28px;
+}
+
+.sheet {
+  background: var(--paper);
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 24mm 22mm 26mm;
+  box-sizing: border-box;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 640px) {
+  .sheet { padding: 28px 20px 36px; }
+}
+
+/* title block */
+/* masthead: old gazette style */
+.title-block { text-align: center; margin-bottom: 26px; }
+.title-block .rule-top { border-top: 1.5px solid var(--ink); border-bottom: 0.75px solid var(--ink); height: 2px; }
+h1 {
+  font-family: "Centaur", "Garamond", "Cambria", serif;
+  font-weight: 400; font-size: 3.5rem; line-height: 1.05; margin: 14px 0 8px; letter-spacing: 0.06em;
+}
+.dateline {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-top: 0.75px solid var(--ink); border-bottom: 0.75px solid var(--ink);
+  padding: 5px 2px; margin: 0;
+  font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.85rem;
+}
+.dateline span { white-space: nowrap; }
+.subtitle { font-size: 1.15rem; margin: 12px 0 2px; font-style: italic; text-align: center; }
+.author { margin: 0; font-size: 0.85rem; font-variant: small-caps; letter-spacing: 0.08em; color: var(--ink-2); text-align: center; }
+
+.abstract { margin: 26px 9% 30px; font-size: 0.93rem; text-align: justify; hyphens: auto; }
+.abstract h2 { font-size: 0.95rem; text-align: center; margin: 0 0 6px; }
+
+/* body text */
+section { margin-top: 22px; }
+h2 { font-size: 1.12rem; font-weight: 700; margin: 26px 0 8px; break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 1rem; font-weight: 700; margin: 16px 0 4px; break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 9px; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 10px; padding-left: 1.4em; }
+li { margin-bottom: 4px; text-align: justify; hyphens: auto; }
+a { color: inherit; }
+
+
+/* figures */
+figure { margin: 18px 0 20px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.dg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; color: var(--ink); }
+.dg.narrow { max-width: 125mm; }
+figcaption { font-size: 0.88rem; margin: 8px auto 0; max-width: 92%; text-align: left; color: var(--ink); }
+figcaption b, .tcap b { font-weight: 700; }
+.dg .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+.dg .t { font-family: var(--serif); font-weight: 700; font-size: 14px; fill: var(--ink); }
+.dg .s { font-family: var(--serif); font-style: italic; font-size: 12.5px; fill: var(--ink-2); }
+.dg .ln { stroke: var(--ink-2); stroke-width: 1.3; fill: none; }
+.dg .ln.strong { stroke: var(--ink); stroke-width: 2.4; }
+.dg .ln.dash { stroke-dasharray: 5 4; }
+.dg .lbl { font-family: var(--serif); font-size: 12.5px; fill: var(--ink-2); }
+.dg .lbl.strong { fill: var(--ink); font-weight: 700; }
+.dg .mk { fill: var(--ink-2); }
+.dg .mk-strong { fill: var(--ink); }
+.dg .axis { stroke: var(--ink); stroke-width: 1; fill: none; }
+.dg .curve-d { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+.dg .curve-p { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+.dg .dot { fill: var(--ink); }
+.dg .sep { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 3 4; }
+.dg .lbl.tag { font-size: 14px; fill: var(--ink); }
+
+/* tables */
+.tcap { font-size: 0.88rem; margin: 16px 0 6px; break-after: avoid; page-break-after: avoid; }
+.tbl { overflow-x: auto; margin: 0 0 16px; break-inside: avoid; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; line-height: 1.35; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; }
+thead th { border-bottom: 1px solid var(--rule); font-weight: 700; }
+tbody tr + tr td { border-top: 0.5px solid var(--hair); }
+td:first-child { white-space: nowrap; }
+
+/* appendix glossary */
+dl { margin: 0; font-size: 0.93rem; }
+dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 3px 0; break-inside: avoid; }
+dt { font-weight: 700; }
+dd { margin: 0; text-align: justify; }
+@media (max-width: 520px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+.disclaimer { margin: 0 9% 4px; padding: 8px 12px; border: 0.75px solid var(--ink-2); font-size: 0.85rem; text-align: left; }
+
+/* print: real A4 pages with page numbers */
+@page {
+  size: A4;
+  margin: 24mm 22mm 24mm;
+  @bottom-center { content: counter(page); font-family: "Cambria", "Times New Roman", serif; font-size: 9pt; }
+}
+@media print {
+  html, body { background: #ffffff; padding: 0; }
+  body { font-size: 10.5pt; }
+  .sheet { max-width: none; padding: 0; box-shadow: none; }
+  .appendix { break-before: page; page-break-before: always; }
+}
+</style>
+<meta name="description" content="The Decay Chain whitepaper: an open-source basic income (UBI) prototype for a future AI economy, where decaying balances and rewarded funding choices bind self-interest to collective interest.">
+<link rel="canonical" href="https://mpinvent.github.io/whitepaper.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- Site links for the hosted copy only; hidden in print. -->
+<style>
+.site-nav { max-width: 210mm; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+.site-nav a { color: #ffffff; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus { text-decoration: underline; }
+@media print { .site-nav { display: none; } }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Decay Chain links">
+  <a href="/">Live preview</a>
+  <a href="https://github.com/mpinvent/decay-chain">Contracts source</a>
+  <a href="https://github.com/mpinvent/decay-chain-ui">UI source</a>
+</nav>
+<div class="sheet">
+
+  <header class="title-block">
+    <div class="rule-top"></div>
+    <h1>Decay Chain</h1>
+    <p class="dateline"><span>Prototype Draft</span><span>October 2026</span><span>MIT License</span></p>
+    <p class="subtitle">Binding Self-Interest to Collective Interest</p>
+    <p class="author">Decay Chain Project</p>
+  </header>
+
+  <p class="disclaimer">
+    <b>Disclaimer.</b> Decay Chain is a highly experimental, open-source prototype, and there could be one flaw that makes it infeasible.
+    Nothing in this paper is financial advice, and the design will keep changing as it is tested and reviewed.
+  </p>
+
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Many of the world's hardest issues persist because, although solving them helps everyone
+      collectively, it costs each of us individually.
+      Decay Chain is a smart contract that tries to close that gap one transaction at a time. It behaves like a benefactor who pays people
+      to direct funding toward causes they believe in: charities, community projects, environmental work, sports and more.
+      Players hold point generators called dynamos, aim them at causes, and are rewarded for doing so. Every balance in the system slowly
+      decays, which keeps value moving, stops points from piling up, and lets recent choices count for more than old ones. Locally accountable
+      roles verify identity and certify causes, and an elected committee governs each network. This paper describes the design as it stands
+      in an open-source prototype released under the MIT license by a single developer, along with its open problems.
+    </p>
+  </div>
+
+  <section id="s1">
+    <h2>1. Introduction</h2>
+    <p>
+      Some of the world's most stubborn problems exist because they run against the grain of self-interest. They matter to all of us
+      together, yet tackling them costs whoever steps up. If these problems paid off for the people who worked on them, many would have
+      been dealt with long ago.
+    </p>
+    <p>
+      Much of this work is funded through government. Governments have to weigh the conflicting priorities of their citizens while keeping
+      employment high and taxes low. A cause that a good share of people consider worthy can still fall short of the bar for public money.
+      In regions that suffer from corruption, funds can go missing on the way. Charitable giving fills part of the gap, but it depends on
+      goodwill and attention, and both run short.
+    </p>
+    <p>
+      Decay Chain starts from a simple question. What if choosing where money goes were itself rewarding? If the person who directs funding
+      toward a good cause were paid for that judgement, self-interest and collective interest would point the same way. The aim of the project
+      is to bind the two together at the level of individual transactions.
+    </p>
+  </section>
+
+  <section id="s2">
+    <h2>2. Crowdstream</h2>
+    <p>
+      Imagine a wealthy benefactor with little time. Instead of donating directly, they pay a group of people to crowdfund on their behalf.
+      Each helper receives a steady funding stream and directs it toward whatever they care about: a charity, an environmental project, a
+      local initiative. Whenever a helper points their stream at a cause, they are rewarded, a bit like a finder's fee for their feedback.
+    </p>
+    <p>
+      In Decay Chain the benefactor is a smart contract. It issues the funding streams, records where people direct them, and rewards the
+      people doing the directing. The rules run on a public blockchain, so anyone can check how value moves, and no single organisation sits
+      in the middle deciding who gets what.
+    </p>
+
+    <p>
+      The design borrows heavily from games: magic meters, area-of-effect spells, guilds, levels and ranks. Games are good at making effort
+      feel worthwhile, and the hope is that backing good causes can feel more like play than duty. The long-range vision is an economy where
+      people collectively build the game and get paid to play it.
+    </p>
+  </section>
+
+  <section id="binding">
+    <h2>3. Self-Interest Binding</h2>
+    <p>
+      In ordinary giving, the person who helps a cause bears the cost. Self-interest and collective interest pull in opposite directions, and
+      only goodwill holds them together.
+    </p>
+    <p>
+      Decay Chain binds the two with one rule: allocating funds pays. The smart contract generates funds for each player to allocate. When a
+      player allocates those funds to a cause, the cause is funded and the player is paid for the allocation. Funds left unallocated decay
+      without paying anyone, so a player's own interest is best served by putting them to work for causes (Figure 1).
+    </p>
+
+    <figure>
+      <svg class="dg" viewBox="0 0 760 400" role="img" aria-label="Top: in ordinary giving, a donor gives money to a cause, so collective interest gains and the donor's self-interest loses. Bottom: in Crowdstream, the smart contract generates funds for the player to allocate. The player directs those funds to a cause, and the allocation itself pays the player, so both collective interest and the player's self-interest gain.">
+        <defs>
+          <marker id="fx-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="fx-arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+
+        <text class="t" x="20" y="22">Giving today</text>
+        <text class="s" x="20" y="40">helping costs the helper</text>
+        <rect class="box" x="270" y="56" width="170" height="50"/>
+        <text class="t" x="355" y="86" text-anchor="middle">Donor</text>
+        <rect class="box" x="540" y="56" width="150" height="50"/>
+        <text class="t" x="615" y="86" text-anchor="middle">Cause</text>
+        <line class="ln" x1="440" y1="81" x2="537" y2="81" marker-end="url(#fx-arr)"/>
+        <text class="lbl" x="488" y="73" text-anchor="middle">gives money</text>
+        <text class="lbl tag" x="355" y="128" text-anchor="middle">self-interest &#8722;</text>
+        <text class="lbl tag" x="615" y="128" text-anchor="middle">collective interest +</text>
+
+        <line class="sep" x1="10" y1="150" x2="750" y2="150"/>
+
+        <text class="t" x="20" y="176">Crowdstream</text>
+        <text class="s" x="20" y="194">allocating funds pays</text>
+        <rect class="box" x="20" y="208" width="150" height="50"/>
+        <text class="t" x="95" y="230" text-anchor="middle">Smart contract</text>
+        <text class="s" x="95" y="249" text-anchor="middle">the benefactor</text>
+        <rect class="box" x="270" y="208" width="170" height="50"/>
+        <text class="t" x="355" y="230" text-anchor="middle">Funds to allocate</text>
+        <text class="s" x="355" y="249" text-anchor="middle">generated for the player</text>
+        <rect class="box" x="540" y="208" width="150" height="50"/>
+        <text class="t" x="615" y="238" text-anchor="middle">Cause</text>
+        <rect class="box" x="403" y="318" width="170" height="50"/>
+        <text class="t" x="488" y="348" text-anchor="middle">Player</text>
+
+        <line class="ln" x1="170" y1="233" x2="267" y2="233" marker-end="url(#fx-arr)"/>
+        <text class="lbl" x="218" y="225" text-anchor="middle">generates</text>
+        <line class="ln" x1="440" y1="233" x2="537" y2="233" marker-end="url(#fx-arr)"/>
+        <text class="lbl" x="488" y="225" text-anchor="middle">allocated</text>
+        <line class="ln strong" x1="488" y1="233" x2="488" y2="315" marker-end="url(#fx-arr-s)"/>
+        <text class="lbl strong" x="480" y="290" text-anchor="end">pays the player</text>
+        <path class="ln dash" d="M403,343 H355 V261" marker-end="url(#fx-arr)"/>
+        <text class="lbl" x="347" y="306" text-anchor="end">directs</text>
+        <text class="lbl tag" x="615" y="280" text-anchor="middle">collective interest +</text>
+        <text class="lbl tag" x="488" y="390" text-anchor="middle">self-interest +</text>
+      </svg>
+      <figcaption>
+        <b>Figure 1.</b> Self-interest binding. In ordinary giving the helper pays for the help, so self-interest and collective interest pull
+        apart. In Crowdstream, the smart contract generates funds for each player to allocate. Allocating those funds to a cause pays the player
+        (bold arrow), so the act that funds a cause is the same act that rewards the player.
+      </figcaption>
+    </figure>
+
+    <p>
+      The pay for allocating rises as players take part more fully, through their level, their votes and their guild tokens (Section 8).
+      Players are rewarded for their judgement about where funding should go.
+    </p>
+
+    <h3>3.1 Without rules</h3>
+    <p>
+      Imagine a game of soccer with no rules. Players can trip, grab and hold each other, pick the ball up and run with it, and keep it for
+      as long as they can hang on. Some players would still prefer to play fairly, but a team that holds back loses to one that doesn't. The
+      pressure of competition pushes every player toward whatever helps them most in the moment, and anything else becomes a handicap. Even
+      players who want to play well can't afford to. The result is a scramble that few people would want to play in or watch.
+    </p>
+    <p>
+      Adding rules changes that. Fouls, offside and the ban on handling the ball rule out some moves, yet they give players far more room.
+      Skill, passing, teamwork and tactics become worth developing, because under the rules they are how a team wins. The players want to win
+      just as much as before. The rules change what winning requires, so the same competitive drive now produces a better game for everyone.
+    </p>
+    <p>
+      Rules also need a referee, and they can be changed. When a tactic starts to spoil the game, soccer tends to change the rules rather
+      than ask players to be nicer. It once stopped goalkeepers from picking up deliberate back-passes, because teams were using them to waste
+      time.
+    </p>
+    <p>
+      An economy faces the same pressure. Without rules that connect personal gain to the common good, the pressure is to keep resources for
+      yourself. Giving to a cause is a cost that competitors don't pay, so generosity works against you, however much you might want to help.
+      Decay Chain adds a small set of rules that change what pays: allocating funds earns a reward, unused balances decay, and accounts are
+      verified so the rules can't be gamed. They reshape the economic landscape so that pursuing your own interest also moves the whole field
+      forward.
+    </p>
+    <p>
+      You could say rules like these limit choice, but often they do quite the opposite. Without them, the only safe choice is to look after yourself,
+      and every other option carries a penalty. With them, players can back the causes they care about at reduced loss, and
+      organisations can focus on doing good work, since that is what attracts support. The rules never pick the causes or dictate the play.
+      They widen the range of choices people can actually afford to make.
+    </p>
+  </section>
+
+  <section id="s3">
+    <h2>4. From Magic Meters to Decay Chains</h2>
+    <p>
+      In a game, a magic meter holds a limited pool of points. Casting a spell spends points, the meter refills over time, and it can never
+      fill past its cap. It is a fair, renewable budget that everyone gets and nobody can hoard. Since there are no monsters in the real world,
+      Decay Chain measures what a spell does with <em>Impact Points</em>.
+    </p>
+    <p>Bring magic meters into the real world and trouble starts quickly:</p>
+    <ul>
+      <li>People can cheat by opening lots of meters.</li>
+      <li>Casting rapidly makes the cap meaningless.</li>
+      <li>Spent points pile up with whoever receives them, so the supply of points soars.</li>
+    </ul>
+    <p>
+      Each of these leads toward hyperinflation. Even with casual play, the growing pile of points would soon make the meters irrelevant.
+    </p>
+
+    <h3>4.1 Dynamos</h3>
+    <p>
+      The first problem is solved by accepting it. If people will collect many meters anyway, let them. The unit magic meter in Decay Chain is
+      called a <em>dynamo</em>, and a player can hold as many as they like. That breaks the equality a single meter was meant to provide, so the
+      system brings a measure of it back through shards (Section 5).
+    </p>
+
+    <h3>4.2 Decay chains</h3>
+    <p>
+      The other problems are solved by decay. A dynamo does not generate points from nothing. It emits points as it decays, and the points it
+      emits decay too. A chain where one thing decays into another that also decays is called a decay chain, and it gives the project its name.
+    </p>
+
+    <figure>
+      <svg class="dg" viewBox="0 0 640 262" role="img" aria-label="A batch of dynamos shrinks over time. As it shrinks it emits points, and the points held rise to a peak and then fade.">
+        <line class="axis" x1="56" y1="20" x2="56" y2="228"/>
+        <line class="axis" x1="56" y1="228" x2="620" y2="228"/>
+        <text class="lbl" x="56" y="13">amount</text>
+        <text class="lbl" x="620" y="250" text-anchor="end">time</text>
+        <polyline class="curve-d" points="56.0,32.0 66.0,53.4 76.0,72.4 86.0,89.4 96.0,104.5 106.0,118.0 116.0,130.0 126.0,140.7 136.0,150.2 146.0,158.7 156.0,166.3 166.0,173.0 176.0,179.0 186.0,184.3 196.0,189.1 206.0,193.4 216.0,197.1 226.0,200.5 236.0,203.5 246.0,206.2 256.0,208.6 266.0,210.7 276.0,212.6 286.0,214.2 296.0,215.8 306.0,217.1 316.0,218.3 326.0,219.3 336.0,220.3 346.0,221.1 356.0,221.9 366.0,222.5 376.0,223.1 386.0,223.7 396.0,224.1 406.0,224.6 416.0,224.9 426.0,225.3 436.0,225.6 446.0,225.8 456.0,226.1 466.0,226.3 476.0,226.5 486.0,226.6 496.0,226.8 506.0,226.9 516.0,227.0 526.0,227.1 536.0,227.2 546.0,227.3 556.0,227.4 566.0,227.5 576.0,227.5 586.0,227.6 596.0,227.6 606.0,227.7 616.0,227.7"/>
+        <polyline class="curve-p" points="56.0,228.0 66.0,206.9 76.0,188.8 86.0,173.1 96.0,159.8 106.0,148.5 116.0,138.9 126.0,130.9 136.0,124.3 146.0,118.9 156.0,114.5 166.0,111.1 176.0,108.5 186.0,106.7 196.0,105.4 206.0,104.7 216.0,104.5 226.0,104.7 236.0,105.3 246.0,106.1 256.0,107.3 266.0,108.6 276.0,110.1 286.0,111.8 296.0,113.7 306.0,115.6 316.0,117.6 326.0,119.7 336.0,121.9 346.0,124.1 356.0,126.3 366.0,128.5 376.0,130.8 386.0,133.0 396.0,135.3 406.0,137.5 416.0,139.7 426.0,141.9 436.0,144.0 446.0,146.2 456.0,148.3 466.0,150.3 476.0,152.3 486.0,154.3 496.0,156.3 506.0,158.2 516.0,160.1 526.0,161.9 536.0,163.7 546.0,165.4 556.0,167.1 566.0,168.8 576.0,170.4 586.0,172.0 596.0,173.6 606.0,175.1 616.0,176.6"/>
+        <circle class="dot" cx="216" cy="104.5" r="3.5"/>
+        <text class="lbl" x="92" y="48">dynamos (dashed)</text>
+        <text class="lbl strong" x="216" y="90" text-anchor="middle">points held</text>
+        <text class="lbl" x="430" y="122">still fading</text>
+      </svg>
+      <figcaption>
+        <b>Figure 2.</b> One batch of dynamos. As the dynamos decay they emit points, and those points decay more slowly. The points a player
+        holds rise, peak and fade. The peak is the natural soft cap, and the fade keeps supply from running away.
+      </figcaption>
+    </figure>
+
+    <p>Decay gives the system several useful properties:</p>
+    <ul>
+      <li><em>A soft cap.</em> A batch of dynamos can only ever emit so much, and what it emits fades.</li>
+      <li><em>No runaway supply.</em> Old points quietly disappear, which reins in inflation.</li>
+      <li><em>New feedback counts most.</em> A cause backed long ago doesn't keep that weight forever. It has to keep earning support.</li>
+      <li><em>No reward for hoarding.</em> Idle balances shrink, so value has to be kept moving.</li>
+    </ul>
+    <p>
+      Nothing in the contract ticks every second. Each balance is stored with a timestamp, and its current value is worked out from the time
+      that has passed whenever someone reads it.
+    </p>
+  </section>
+
+  <section id="s4">
+    <h2>5. Value Flow</h2>
+    <p>
+      Money enters through players, who buy <em>core dynamos</em>, their main budget for backing causes, with a <em>purchase order</em>.
+      Placing an order sends no money. It declares how much the player means to spend, and it can only be paid after a short wait and before
+      it expires soon after. The wait gives the player time to reconsider, for instance if they picked the wrong network, before anything
+      irreversible happens. A player has at most one open order in each network, and can cancel it or replace it with a new one. Paying the
+      order converts the ETH into core dynamos at once.
+    </p>
+    <p>
+      Purchases convert at the network's <em>exchange rate</em>, the number of core dynamos each ETH buys. Leads set the rate, and it fades
+      steadily on its own after each vote. A new network starts high, which rewards the people who show up first, and the rate keeps falling
+      unless leads renew it. Once it falls far enough, by vote or by fading, purchases close: no new orders can be placed until leads vote it
+      back up. An order gets the better of the rate when it was placed and the rate when it is paid, so the wait never costs the buyer, and
+      an order placed before purchases close can still be paid. Converting at once doesn't mean influence arrives at once: dynamos only reach causes as they decay into points, so influence still builds gradually.
+    </p>
+    <p>
+      Purchases also favour people who buy modestly next to their basic income. While a player's core dynamos are small compared with their
+      shard dynamos, the ETH they pay earns a benefit on top. The benefit stays near its full size for moderate buyers, then falls away quickly
+      and stops once their core dynamos are several times their basic income. Large buyers simply convert at the normal rate, and someone with
+      no basic income gets no benefit, so the extra goes to verified people rather than to whoever spends most. The leads set how large the
+      benefit is.
+    </p>
+    <p>
+      The ETH itself doesn't become dynamos, of course. The ETH a player pays moves into a pool that belongs to the player's region, and that
+      pool funds the system's equality mechanic.
+    </p>
+
+    <figure>
+      <svg class="dg" viewBox="0 0 760 330" role="img" aria-label="A paid purchase order converts at once into core dynamos. The paid ETH fills a regional pool that is released gradually to verified shard holders, minting shard dynamos as a basic income. Each collection spills a small share over to other regions, a regional tax to local organisations, and pays the ETH out to the collector.">
+        <defs>
+          <marker id="fa-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="fa-arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <rect class="box" x="20" y="24" width="170" height="56"/>
+        <text class="t" x="105" y="48" text-anchor="middle">Player</text>
+        <text class="s" x="105" y="67" text-anchor="middle">orders, then pays</text>
+        <rect class="box" x="300" y="24" width="170" height="56"/>
+        <text class="t" x="385" y="48" text-anchor="middle">Core dynamos</text>
+        <text class="s" x="385" y="67" text-anchor="middle">the player's budget</text>
+        <rect class="box" x="20" y="140" width="170" height="56"/>
+        <text class="t" x="105" y="164" text-anchor="middle">Regional pool</text>
+        <text class="s" x="105" y="183" text-anchor="middle">released gradually</text>
+        <rect class="box" x="300" y="140" width="170" height="56"/>
+        <text class="t" x="385" y="164" text-anchor="middle">Shard collection</text>
+        <text class="s" x="385" y="183" text-anchor="middle">verified people only</text>
+        <rect class="box" x="580" y="140" width="170" height="56"/>
+        <text class="t" x="665" y="164" text-anchor="middle">Shard dynamos</text>
+        <text class="s" x="665" y="183" text-anchor="middle">basic income</text>
+        <rect class="box" x="300" y="256" width="170" height="56"/>
+        <text class="t" x="385" y="280" text-anchor="middle">Other regions</text>
+        <text class="s" x="385" y="299" text-anchor="middle">small rotating share</text>
+        <rect class="box" x="580" y="256" width="170" height="56"/>
+        <text class="t" x="665" y="280" text-anchor="middle">Local organisations</text>
+        <text class="s" x="665" y="299" text-anchor="middle">via regional tax</text>
+
+        <line class="ln" x1="190" y1="52" x2="297" y2="52" marker-end="url(#fa-arr)"/>
+        <text class="lbl" x="245" y="44" text-anchor="middle">on payment</text>
+        <line class="ln" x1="105" y1="80" x2="105" y2="137" marker-end="url(#fa-arr)"/>
+        <text class="lbl" x="98" y="114" text-anchor="end">paid ETH</text>
+        <line class="ln strong" x1="190" y1="168" x2="297" y2="168" marker-end="url(#fa-arr-s)"/>
+        <text class="lbl strong" x="245" y="160" text-anchor="middle">released</text>
+        <line class="ln strong" x1="470" y1="168" x2="577" y2="168" marker-end="url(#fa-arr-s)"/>
+        <text class="lbl strong" x="525" y="160" text-anchor="middle">mints</text>
+        <line class="ln" x1="385" y1="196" x2="385" y2="253" marker-end="url(#fa-arr)"/>
+        <text class="lbl" x="378" y="232" text-anchor="end">spillover</text>
+        <line class="ln" x1="470" y1="190" x2="577" y2="259" marker-end="url(#fa-arr)"/>
+        <text class="lbl" x="512" y="246" text-anchor="end">regional tax</text>
+        <line class="ln dash" x1="300" y1="150" x2="194" y2="82" marker-end="url(#fa-arr)"/>
+        <text class="lbl" x="230" y="132" text-anchor="end">ETH paid out</text>
+      </svg>
+      <figcaption>
+        <b>Figure 3.</b> Where a player's ETH goes. Paying an order mints the buyer's core dynamos, and the same ETH fills the region's pool.
+        Verified people draw on that pool through their shards, which mints a basic income (bold path). The dashed line shows the collected ETH
+        paid out to the collector.
+      </figcaption>
+    </figure>
+
+    <h3>5.1 Regional pools release gradually</h3>
+    <p>
+      Paid ETH starts out locked and is released over time, so nobody can drain a pool the moment it fills. The leads set how quickly pools
+      release: a slower release spreads a large purchase across a longer stretch of basic income.
+    </p>
+
+    <h3>5.2 Shards are a basic income</h3>
+    <p>
+      Every verified person is entitled to an equal, capped allotment of <em>shards</em>, handed out through their wallet host. Shards take time
+      to mature and fade if they go unused. Active shards let a player periodically collect a slice of their region's released ETH, in
+      proportion to their shards. Each collection mints <em>shard dynamos</em>, a basic income that everyone in a region earns on roughly equal
+      terms, however much they have bought. The collected ETH is paid out to the player. Turning it back into core dynamos takes a new purchase
+      order and its wait, like any other purchase, so basic income can't be recycled straight into more dynamos.
+    </p>
+    <p>
+      The allotment belongs to the person, not the account. A wallet host checks identity before issuing shards, so opening extra accounts
+      earns no extra basic income and no extra votes.
+    </p>
+    <p>
+      A small region still pays a basic income, but each collector's slice is sized as if the region had a minimum number of holders. In a
+      region with only a handful of holders, a purchase paid in would otherwise come straight back to those few as basic income, which is the
+      same as buying it. The minimum limits that: the part they don't take waits in the region's pool until the region grows.
+    </p>
+    <p>
+      A region the leads deactivate stops minting dynamos from collections. Its holders can still collect their share of the pool as ETH,
+      so nothing already paid in is trapped.
+    </p>
+    <p>
+      Network leads can tune how generous the basic income is. Turning it up gives a region more equality. Turning it down leaves more weight
+      with purchases.
+    </p>
+
+    <h3>5.3 Regional spillover</h3>
+    <p>
+      Each collection also sends a small slice onward to the next active region in a rotation, so funds don't pool forever in wealthy regions.
+      This regional spillover is slightly adjustable by network, and some regional scaling to account for population.
+    </p>
+
+    <h3>5.4 Regional tax supports local organisations</h3>
+    <p>
+      Each region's registrar sets a tax within a fixed band. The tax is skimmed from what collectors mint, so it only moves value around and never
+      creates new value. The skim builds a regional tax pool, and the registrar issues tax tokens to local organisations so their projects can
+      draw from it. Tax only ever becomes points for local causes. It never turns back into ETH.
+    </p>
+
+    <h3>5.5 Founders and early backers share network revenue</h3>
+    <p>
+      Account creation fees and founder-token purchases go into a network revenue pool, which also releases gradually. Founder tokens are sold
+      for a limited time after a network goes live, with a portion set aside for the founders. Holders draw ETH from the pool in proportion to
+      their tokens. Tokens have to mature before they earn, so nobody can drain the pool the moment the sale closes. Holders can sell tokens to
+      a named buyer through an escrowed offer on-chain.
+    </p>
+    <p>
+      Each network sets its own account creation fees, and leads can scale them up or down over time, even to the point of making accounts
+      free (Section 12).
+    </p>
+  </section>
+
+  <section id="s5">
+    <h2>6. Directing Dynamos</h2>
+    <p>
+      Players obtain dynamos either by buying them with ETH or from basic income. Dynamos decay whatever the player does. Allocated dynamos send points to the causes the player has
+      chosen and earn the player a reward. Unallocated dynamos send points nowhere: the player receives nothing from them, and neither does any
+      cause.
+    </p>
+
+    <h3>6.1 Choosing where support goes</h3>
+    <p>
+      For each kind of point, a player picks favourite targets. A target can only be picked for a point type it has been stamped for, so Charity
+      points can only reach a verified charity. The player then splits their dynamos across the three tiers, across point types within each
+      tier, and across favourites. Caps at each level stop any one tier, point type or target from taking the whole budget.
+    </p>
+    <p>
+      Nothing is spent along the way. The dynamos stay with the player, and the split can be changed at any time, so support can be withdrawn
+      from a cause that stops deserving it. Favourites also expire unless the player refreshes them, so support doesn't linger with causes a
+      player has stopped paying attention to.
+    </p>
+
+    <h3>6.2 How support reaches a cause</h3>
+    <p>
+      In games, an area-of-effect spell hits many targets at once. On a blockchain every target touched costs gas, so Decay Chain gets the same
+      effect differently. As allocated dynamos decay, their output collects in each chosen target's <em>dropbox</em>, with no further action
+      from the player. One decision keeps feeding many causes, rather like a character auto-casting while the player grabs lunch.
+    </p>
+    <p>
+      A target collects its dropbox when it's ready. At that moment the contract checks that the target is still hosted and still holds the
+      right stamp, then turns the contents into Impact Points, the target's currency, along with any special balance such as voxels.
+    </p>
+
+    <figure>
+      <svg class="dg" viewBox="0 0 760 250" role="img" aria-label="A player's dynamos are allocated to favourite causes, whose dropboxes fill up and are picked up by the target as Impact Points. The same allocation rewards the player with Magic Points, which the player can cast at a target. Targets reward players back with loot, voxels and experience.">
+        <defs>
+          <marker id="fb-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="fb-arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <rect class="box" x="20" y="44" width="170" height="56"/>
+        <text class="t" x="105" y="68" text-anchor="middle">Player's dynamos</text>
+        <text class="s" x="105" y="87" text-anchor="middle">allocated, not spent</text>
+        <rect class="box" x="300" y="44" width="170" height="56"/>
+        <text class="t" x="385" y="68" text-anchor="middle">Favourite causes</text>
+        <text class="s" x="385" y="87" text-anchor="middle">dropboxes fill up</text>
+        <rect class="box" x="580" y="44" width="170" height="56"/>
+        <text class="t" x="665" y="68" text-anchor="middle">Target</text>
+        <text class="s" x="665" y="87" text-anchor="middle">holds Impact Points</text>
+        <rect class="box" x="300" y="170" width="170" height="56"/>
+        <text class="t" x="385" y="194" text-anchor="middle">Magic Points</text>
+        <text class="s" x="385" y="213" text-anchor="middle">the player's reward</text>
+
+        <line class="ln" x1="190" y1="72" x2="297" y2="72" marker-end="url(#fb-arr)"/>
+        <text class="lbl" x="245" y="64" text-anchor="middle">allocate</text>
+        <line class="ln" x1="470" y1="72" x2="577" y2="72" marker-end="url(#fb-arr)"/>
+        <text class="lbl" x="525" y="64" text-anchor="middle">picked up</text>
+        <path class="ln strong" d="M105,100 V198 H297" marker-end="url(#fb-arr-s)"/>
+        <text class="lbl strong" x="114" y="156">rewards the player</text>
+        <path class="ln" d="M470,198 H665 V103" marker-end="url(#fb-arr)"/>
+        <text class="lbl" x="565" y="190" text-anchor="middle">cast</text>
+        <path class="ln dash" d="M665,44 V20 H105 V41" marker-end="url(#fb-arr)"/>
+        <text class="lbl" x="385" y="14" text-anchor="middle">targets reward players: loot, voxels, experience</text>
+      </svg>
+      <figcaption>
+        <b>Figure 4.</b> Directing dynamos. Allocated dynamos feed the dropboxes of the causes a player picks and earn the player Magic Points (bold path). Players spend Magic Points by casting at targets, and targets can reward players in return.
+      </figcaption>
+    </figure>
+
+    <h3>6.3 What the player gets</h3>
+    <p>
+      While their dynamos are allocated, players earn <em>Magic Points</em>, the main player currency. The rate rises with a player's level,
+      their part in votes and their guild tokens (Section 8). Magic Points are spent by casting them at targets, where they arrive as Impact
+      Points.
+    </p>
+    <p>
+      Targets can reward players in return. A reward from a target arrives as <em>loot</em>, which is used before Magic Points the next time the
+      player casts. Loot has a soft cap tied to the player's shards and basic income, and anything above the cap fades faster.
+    </p>
+
+    <h3>6.4 Which dynamos fund what</h3>
+    <p>
+      Core dynamos, from a player's own ETH, fund the ordinary point types. Shard dynamos, from the basic income, fund the vote points used in
+      elections and Epic votes, which keeps voting power tied to verified people rather than to purchases (Section 7.1).
+    </p>
+    <p>
+      Tier-1 buffs, such as Learning or Fitness, skip favourites and dropboxes. Allocating to a buff builds buff points that the player spends
+      personally at a matching target, such as a school or a gym, before using Magic Points.
+    </p>
+  </section>
+
+  <section id="s6">
+    <h2>7. Point Types and Tiers</h2>
+    <p>
+      Every point type starts life in a dynamo and slowly decays. Point types are grouped into three tiers according to who benefits, as shown
+      in Table 1. As with most games, nobody needs to understand every type on day one.
+    </p>
+    <p class="tcap"><b>Table 1.</b> Point tiers.</p>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Who benefits</th><th>Examples</th><th>How it is received</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Buffs</td>
+            <td>The player and their community</td>
+            <td>Shield (insurance), Learning, Fitness, Care</td>
+            <td>Spent by the player at a target with a matching stamp, such as an insurer, school, gym or childcare provider</td>
+          </tr>
+          <tr>
+            <td>2. Local</td>
+            <td>The local community</td>
+            <td>Charity, Leaf (environment), Sparks and Spark votes (grant-worthy projects), Voxels (role-play), Laurels (thanks to those who run the network)</td>
+            <td>Area of effect, to stamped targets in the player's network</td>
+          </tr>
+          <tr>
+            <td>3. Global</td>
+            <td>The wider world</td>
+            <td>World, Canopy (environment), Epic, Network points, Epic votes</td>
+            <td>Area of effect, to targets in other countries</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.1 Votes follow people, not money</h3>
+    <p>
+      Network points, Epic votes and Spark votes are vote points. They are drawn only from shard dynamos, which come from identity-verified shards. A large
+      ETH purchase buys more core dynamos (at the normal rate, without the modest-purchase benefit) but no extra say in elections. Vote points
+      also fade, so influence has to be kept up.
+    </p>
+
+    <h3>7.2 Stamps decide who can receive what</h3>
+    <p>
+      A target can only receive a special point type, such as Charity points, once a hub has stamped it for that type. World points
+      are for stamped targets in other countries, and Canopy points are the worldwide version of Leaf, for environmental targets in other countries.
+    </p>
+    <p>
+      Two stamps can't be requested from a hub at all. They are won by ballot, and a hub can't remove them once won. The ballot runs in
+      voting periods, and the winners claim their stamp in the period that follows.
+    </p>
+    <ul>
+      <li>
+        <em>Epic</em> is for global causes. Players vote with Epic votes. Votes are counted by country, and the top targets in the top
+        countries win. As with Network points, a player can only vote for targets in a different country from their own.
+      </li>
+      <li>
+        <em>Spark</em> is for grant-worthy local projects. Players vote with Spark votes, and Spark votes and Sparks are both local: only
+        players in a region can vote for that region's targets. Each region runs its own contest, and its top targets win the Spark stamp.
+      </li>
+    </ul>
+    <p>
+      A won stamp lasts for a long term, and lets the target receive Epic points or Sparks.
+    </p>
+    <p>
+      Networks can add new point types and roles over time through governance (Section 11).
+    </p>
+  </section>
+
+  <section id="s7">
+    <h2>8. Role-Play and Progression</h2>
+    <p>
+      In a role-playing game the designer controls the world: the quests, the story, the rewards. The real world has no designer, so Decay Chain
+      lets communities build the game themselves. <em>Role-play targets</em> are organisations that run real activities, such as kayaking,
+      gardening, carpentry, cooking or clearing litter from a beach. A hub stamps each one with a role.
+    </p>
+
+    <h3>8.1 Voxels</h3>
+    <p>
+      Players fund these games by allocating to Voxels. A role-play target collects voxels and passes them on to the players who take part, and
+      earns some Impact Points for doing so. Players can use voxels to cover part of a cast at targets that accept them.
+    </p>
+
+    <h3>8.2 Experience and levels</h3>
+    <p>
+      Role-play targets also award <em>experience points</em> in their role. Caps limit how much one target, and all targets together, can award
+      in a day, so a level can't be bought in bulk. A player's overall level comes mostly from their best skill, with a little from the rest.
+      Experience decays, so a higher level takes ongoing effort to hold.
+    </p>
+
+    <h3>8.3 Ranks and guild tokens</h3>
+    <p>
+      <em>Guild tokens</em> pass from registrars to hubs, then to targets, and finally to players. A player climbs through ranks by reaching both
+      a level and a guild-token threshold, with a cooldown between promotions, and slips back if they fall too far below.
+    </p>
+
+    <h3>8.4 Why it matters</h3>
+    <p>
+      A player's level, their part in votes and their guild tokens all raise the rate at which their allocations earn Magic Points. Taking part
+      in the world pays.
+    </p>
+    <p>
+      The catalogue of quests itself lives off-chain, since an on-chain listing offered less benefit over an ordinary database.
+    </p>
+  </section>
+
+  <section id="s8">
+    <h2>9. Participants</h2>
+    <p>
+      Every account in Decay Chain is a <em>persona</em> of a particular type, and every persona belongs to one network for life. Table 2 lists
+      the roles.
+    </p>
+    <p class="tcap"><b>Table 2.</b> Roles in a network.</p>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Role</th><th>In the real world</th><th>What they do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Player</td><td>An individual</td><td>Allocates dynamos, casts points, levels up, and draws a basic income through shards</td></tr>
+          <tr><td>Entity</td><td>An organisation, such as a charity, business or non-profit</td><td>Owns targets, and can join the network committee</td></tr>
+          <tr><td>Target</td><td>A specific project or programme run by an entity</td><td>Receives points from players and puts them to use; kept separate from its entity's account</td></tr>
+          <tr><td>Wallet host</td><td>An organisation able to carry out identity checks</td><td>Verifies and hosts wallets, hands out shards, and can freeze an account temporarily</td></tr>
+          <tr><td>Hub</td><td>An award body</td><td>Certifies targets with stamps and passes on guild tokens</td></tr>
+          <tr><td>Registrar</td><td>A regional oversight body</td><td>Approves and oversees hosts and hubs, distributes shards and tokens, and sets the regional tax</td></tr>
+          <tr><td>Network lead</td><td>An elected committee member</td><td>Backs registrars, approves new regions, point types and roles, and tunes the network's settings</td></tr>
+          <tr><td>Founder</td><td>One of the people who start a network</td><td>Holds the first lead seats and a share of founder tokens</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Registrars, hosts and hubs are organisations created with a specific authority. They can never sit on the network committee, which keeps
+      oversight and operation in separate hands.
+    </p>
+
+    <h3>9.1 Networks</h3>
+    <p>
+      Anyone can create a network. The creator names it, chooses its regions, point types and roles, sets account fees and names the founders.
+      Once the network goes live that setup is locked, and the creator keeps no special powers. Several networks can run side by side on the
+      same contracts, each with its own committee and economy.
+    </p>
+  </section>
+
+  <section id="s9">
+    <h2>10. Trust and Accountability</h2>
+    <p>
+      Some blockchain projects try to avoid any regulatory structure. Decay Chain needs one. Without it, a player could register a charity and
+      send charity points to themselves. That would still be fraud, and a system with no due diligence would attract enough of it to collapse.
+      Many countries also require identity checks for this kind of activity.
+    </p>
+    <p>
+      So Decay Chain builds a chain of local, accountable roles, each able to cut off the one below it (Figure 5).
+    </p>
+
+    <figure>
+      <svg class="dg narrow" viewBox="0 0 640 500" role="img" aria-label="Players elect network leads with Network points. Leads back registrars. Registrars approve and oversee hosts and hubs. Hosts verify and host players and organisations, and hubs stamp targets. Players at the bottom are the same players who elect the leads at the top.">
+        <defs>
+          <marker id="fc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="fc-arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-strong" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <rect class="box" x="215" y="20" width="210" height="54"/>
+        <text class="t" x="320" y="43" text-anchor="middle">Players</text>
+        <text class="s" x="320" y="62" text-anchor="middle">give Network points abroad</text>
+        <rect class="box" x="215" y="124" width="210" height="54"/>
+        <text class="t" x="320" y="147" text-anchor="middle">Network leads</text>
+        <text class="s" x="320" y="166" text-anchor="middle">elected committee</text>
+        <rect class="box" x="215" y="228" width="210" height="54"/>
+        <text class="t" x="320" y="251" text-anchor="middle">Registrars</text>
+        <text class="s" x="320" y="270" text-anchor="middle">one region each</text>
+        <rect class="box" x="70" y="336" width="210" height="54"/>
+        <text class="t" x="175" y="359" text-anchor="middle">Wallet hosts</text>
+        <text class="s" x="175" y="378" text-anchor="middle">check identity</text>
+        <rect class="box" x="360" y="336" width="210" height="54"/>
+        <text class="t" x="465" y="359" text-anchor="middle">Hubs</text>
+        <text class="s" x="465" y="378" text-anchor="middle">certify targets</text>
+        <rect class="box" x="70" y="436" width="210" height="54"/>
+        <text class="t" x="175" y="459" text-anchor="middle">Players and organisations</text>
+        <text class="s" x="175" y="478" text-anchor="middle">hosted wallets</text>
+        <rect class="box" x="360" y="436" width="210" height="54"/>
+        <text class="t" x="465" y="459" text-anchor="middle">Targets</text>
+        <text class="s" x="465" y="478" text-anchor="middle">stamped causes</text>
+
+        <line class="ln strong" x1="320" y1="74" x2="320" y2="121" marker-end="url(#fc-arr-s)"/>
+        <text class="lbl strong" x="330" y="102">elect</text>
+        <line class="ln" x1="320" y1="178" x2="320" y2="225" marker-end="url(#fc-arr)"/>
+        <text class="lbl" x="330" y="206">back</text>
+        <path class="ln" d="M320,282 V308 H175 V333" marker-end="url(#fc-arr)"/>
+        <path class="ln" d="M320,308 H465 V333" marker-end="url(#fc-arr)"/>
+        <text class="lbl" x="330" y="301">approve and oversee</text>
+        <line class="ln" x1="175" y1="390" x2="175" y2="433" marker-end="url(#fc-arr)"/>
+        <text class="lbl" x="185" y="416">verify and host</text>
+        <line class="ln" x1="465" y1="390" x2="465" y2="433" marker-end="url(#fc-arr)"/>
+        <text class="lbl" x="475" y="416">stamp</text>
+        <path class="ln dash" d="M70,463 H34 V47 H212" marker-end="url(#fc-arr)"/>
+        <text class="lbl" x="24" y="255" text-anchor="middle" transform="rotate(-90 24 255)">the same people</text>
+      </svg>
+      <figcaption>
+        <b>Figure 5.</b> The chain of trust. Each role answers to the one above it. If leads withdraw their backing, a registrar deactivates, and
+        its hosts' wallets and hubs' stamps stop counting with it. The players at the bottom are the same people who elect the leads at the top.
+      </figcaption>
+    </figure>
+
+    <h3>10.1 Identity proofs</h3>
+    <p>
+      When one role has to confirm another off-chain, such as a host checking a new user, the user sets a one-time code on their account and the
+      checker confirms it. The code is wiped once it has been used.
+    </p>
+
+    <h3>10.2 Wallet hosting</h3>
+    <p>
+      Players and organisations need a wallet host for full functionality, including receiving rewards, experience, voxels and shards. The host
+      carries out know-your-customer checks before hosting anyone. Hosting lasts for a long term and has to be renewed. It also only counts while
+      the host's own registrar is active, so if a registrar loses its standing, every wallet under its hosts stops counting as hosted. Without a
+      host, a charity can't collect charity points.
+    </p>
+
+    <h3>10.3 Stamps</h3>
+    <p>
+      Hubs act like award bodies. They decide which targets are genuine charities or environmental projects, or run real role-play activities, and stamp them accordingly. (Spark and Epic stamps are won by vote instead.) A
+      stamp only counts while its hub's registrar is active, and it belongs to the organisation that owned the target when the stamp was issued.
+    </p>
+
+    <h3>10.4 Registrars</h3>
+    <p>
+      A registrar oversees the hosts and hubs in its region. It activates only once enough network leads back it, and it deactivates if that
+      backing falls away. Having more than the minimum backing gives it more stability. Some regions may regulate or ban registrars under local
+      law, and leads are expected to follow that law. A region with no active registrar is a region where the network isn't active.
+    </p>
+
+    <h3>10.5 Freezes and overrides</h3>
+    <p>
+      A host can temporarily freeze an organisation's account if funds seem to be obtained illegally or are being funnelled to violent actors. A
+      freeze without merit exposes the host to legal action, and the registrar can override a freeze by detaching the account from the host.
+    </p>
+
+  </section>
+
+  <section id="s10">
+    <h2>11. Governance</h2>
+    <p>
+      Each network is overseen by its <em>network committee</em>. Organisations opt in to join, and the best-supported members hold a limited
+      number of lead seats. The leads act on behalf of players to appoint suitable registrars.
+    </p>
+
+    <h3>11.1 Players choose the leads</h3>
+    <p>
+      Players give Network points to committee members, and those points decide elections. A player can only give them to members based in a
+      different country, with one choice per country. A lead's standing therefore comes from people abroad, which makes it hard for any one
+      local group to capture the committee. It also reduces bias, since voters tend to favour their own country over others. It reduces political risk too: countries can become unstable, and a committee whose
+      support is spread across many countries is less exposed to turmoil in any one of them. Seats are also capped per country, which keeps
+      the leadership diverse.
+    </p>
+    <p>
+      Network points are vote points, so they come only from shard dynamos, the basic income of verified people (Section 7.1). Core dynamos purchased with ETH buy no extra say in who the leads are.
+    </p>
+
+    <h3>11.2 Staggered elections</h3>
+    <p>
+      Seats come up for election in groups on a rotating schedule, so the committee never turns over all at once. Each election ends with a
+      tally window during which Network points are frozen. Without it, a candidate could sit on a full dropbox and dump it right at the deadline
+      to snipe a seat. A challenger has to beat the sitting lead by a margin. Newly elected leads serve a probation period, during which they
+      have fewer powers and are easier to remove.
+    </p>
+
+    <h3>11.3 Removing a lead</h3>
+    <p>
+      Leads can vote to remove another lead. A lead who is removed loses the seat and part of their Network points, and can't stand again for a
+      while.
+    </p>
+
+    <h3>11.4 What leads do</h3>
+    <ul>
+      <li><em>Back registrars</em>, which brings regions online.</li>
+      <li>
+        <em>Approve themes</em>: new regions, point types and roles. Any lead can propose one, and it activates once enough leads support it.
+        A theme that has been active can't be deleted, so people who joined under it aren't stranded.
+      </li>
+      <li>
+        <em>Tune settings</em>, such as how generous the basic income is or how fast points decay. Each lead can nudge a setting by a small
+        step at a time, with a cooldown, inside a fixed range. A big change needs many leads pulling the same way over time. The decay rates are
+        kept in a safe order, so dynamos always fade faster than the points they emit. The core settings are described in Section 12.
+      </li>
+    </ul>
+
+    <h3>11.5 What leads can't do</h3>
+    <p>
+      Some settings are deliberately out of the leads' reach. Leads can't grant region-specific bonuses, since those would be too political and
+      could effectively print value. Regional economic control runs through the registrar's bounded tax instead, which only moves value around.
+    </p>
+
+    <h3>11.6 Founders</h3>
+    <p>
+      A network launches with its founders in the first lead seats, protected from election for an initial period. After that they compete like
+      everyone else. Founders also receive a share of founder tokens (Section 5.5).
+    </p>
+  </section>
+
+  <section id="factors">
+    <h2>12. Network Adjustment Factors</h2>
+    <p>
+      Each network has a set of adjustment factors that shape its economy. Leads tune them over time (Section 11.4), so a network can be
+      calibrated as it grows without redeploying anything. The one exception is the regional tax rate, which each region's registrar sets
+      within a fixed band. The core factors are listed in Table 3.
+    </p>
+    <p class="tcap"><b>Table 3.</b> Core network adjustment factors.</p>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Factor</th><th>What it controls</th><th>Raising it</th><th>Lowering it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic income</td>
+            <td>How many dynamos verified people receive when they collect from their region's pool</td>
+            <td>More equality; basic income becomes a larger part of every player's budget</td>
+            <td>More weight stays with what players buy</td>
+          </tr>
+          <tr>
+            <td>Allocation reward</td>
+            <td>How many Magic Points a player earns for allocating</td>
+            <td>A stronger self-interest binding; more Magic Points in circulation</td>
+            <td>A weaker incentive to allocate; Magic Points become scarcer</td>
+          </tr>
+          <tr>
+            <td>Decay rates</td>
+            <td>How long dynamos, points, votes and experience last</td>
+            <td>Balances last longer; past activity counts for longer</td>
+            <td>Value circulates faster; recent activity counts for more</td>
+          </tr>
+          <tr>
+            <td>Exchange rate</td>
+            <td>How many core dynamos each ETH buys; it fades on its own and closes purchases once it falls far enough</td>
+            <td>Purchases buy more influence; more core dynamos in circulation</td>
+            <td>Each purchase buys less influence; cut far enough, purchases close</td>
+          </tr>
+          <tr>
+            <td>Pool release time</td>
+            <td>How long a region's pool takes to release paid ETH to shard holders</td>
+            <td>A large purchase is spread across a longer stretch of basic income</td>
+            <td>Purchases reach the basic income sooner</td>
+          </tr>
+          <tr>
+            <td>Modest-purchase benefit</td>
+            <td>The extra on purchases for players whose core dynamos are small next to their basic income</td>
+            <td>More weight for modest buyers; more core dynamos in circulation</td>
+            <td>All purchases are treated more alike</td>
+          </tr>
+          <tr>
+            <td>Allocation caps</td>
+            <td>The share of a player's budget that can go to each tier and point type</td>
+            <td>Players can concentrate their support</td>
+            <td>Support is spread more widely</td>
+          </tr>
+          <tr>
+            <td>Point weighting</td>
+            <td>How strongly each point type counts when it reaches a cause</td>
+            <td>That kind of cause receives more</td>
+            <td>That kind of cause receives less</td>
+          </tr>
+          <tr>
+            <td>Regional spillover</td>
+            <td>The share of each collection sent on to other regions, and how much each region receives</td>
+            <td>Funds flow more between regions</td>
+            <td>Funds stay closer to where they were paid in</td>
+          </tr>
+          <tr>
+            <td>Regional tax</td>
+            <td>The share skimmed from each collection into the regional tax pool, and how strongly that pool turns into points for local organisations</td>
+            <td>More support for local organisations; collectors keep less of their basic income</td>
+            <td>Collectors keep more; local organisations receive less</td>
+          </tr>
+          <tr>
+            <td>Minimum region size</td>
+            <td>The number of shards a collector's slice is sized against when a region holds fewer</td>
+            <td>Buying basic income through a small region is more limited; its holders collect less until the region grows</td>
+            <td>Holders in small regions collect more of their pool sooner</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>12.1 Balancing the factors</h3>
+    <p>
+      The factors pull against each other, and much of a network's character comes from how they are balanced. A generous allocation reward
+      strengthens the binding but puts more Magic Points into circulation, which faster decay can offset. A high basic income favours equality,
+      while a high exchange rate favours the people buying in now. Regional spillover spreads funds out, and allocation caps decide how
+      evenly players spread their own support. A higher regional tax funds more local work, but leaves collectors with less of their basic
+      income.
+    </p>
+    <p>
+      The exchange rate is the one factor that moves on its own. It fades after every vote, so the advantage a new network gives its early
+      players is temporary by default, and purchases only stay open while leads keep choosing to renew the rate. A closed rate stays closed
+      until leads reopen it.
+    </p>
+
+    <h3>12.2 Safeguards</h3>
+    <ul>
+      <li>Every factor has a fixed range that leads can't move it outside.</li>
+      <li>Each lead can only nudge a factor by a small step at a time, with a cooldown, so large changes take many leads over time.</li>
+      <li>Decay rates are kept in a safe order, so dynamos always fade faster than the points they emit.</li>
+      <li>Regional spillover and the regional tax can differ from region to region. The other core factors apply across the whole network.</li>
+    </ul>
+    <p>
+      Other factors cover finer details, such as the soft cap on loot and an adjustment to account creation fees.
+    </p>
+  </section>
+
+  <section id="s11">
+    <h2>13. Security</h2>
+    <p>
+      Smart contracts get a bad reputation because a lost key can lock someone's savings away forever. Decay Chain builds in protections.
+    </p>
+
+    <h3>13.1 Account recovery</h3>
+    <p>
+      Each account can name a recovery account, ideally kept in cold storage, that can regain control. If the recovery account goes missing,
+      the active account can replace it, but only after a delay, since a thief with the active account would try exactly that. If the active
+      account is stolen, the owner can force recovery mode, which freezes the account for a time and gives them the chance to take back control
+      first. Users can also opt in to letting their host help with a reset.
+    </p>
+
+    <h3>13.2 Boards and allowances</h3>
+    <p>
+      Any player, organisation or target can add a board of directors that must sign off on actions, much like a multi-signature wallet.
+      Stealing from it would mean obtaining several keys. Sensitive actions need a second director to set them up first. A board can also give
+      allowance members, such as staff, the right to spend within daily limits, which caps the damage if one member's key is stolen.
+    </p>
+
+    <h3>13.3 Target autonomy</h3>
+    <p>
+      A target belongs to an organisation, but the organisation's account can't reach the target's funds. If the organisation's key is
+      compromised, its projects' funds stay out of reach.
+    </p>
+  </section>
+
+  <section id="s12">
+    <h2>14. Implementation Considerations</h2>
+    <p>
+      Smart contracts can't be edited once deployed, and every operation costs gas. Several design rules follow from that.
+    </p>
+    <ul>
+      <li>
+        <em>Storage is kept apart from logic.</em> Data lives in storage contracts and the rules live in replaceable logic contracts, so a bug
+        can be fixed without moving the data.
+      </li>
+      <li>
+        <em>Nothing loops over a whole network.</em> Totals are kept up to date as things change, instead of being added up on demand. Large
+        loops are expensive, and someone could deliberately grow one until every transaction runs out of gas.
+      </li>
+      <li>
+        <em>Decay is calculated, not applied.</em> Balances are stored with a timestamp and worked out when read, so the passage of time costs
+        nothing.
+      </li>
+      <li>
+        <em>Heavy work is spread out.</em> Cooldowns and chunked operations keep each transaction affordable. Even so, many actions are still
+        expensive, and gas remains a real constraint on the design.
+      </li>
+      <li>
+        <em>Settings live in a table.</em> Most parameters sit in an adjustable lookup table instead of being hard-coded, so a network can be
+        calibrated without redeploying.
+      </li>
+      <li>
+        <em>Statistics are coarse and bounded.</em> Activity is recorded by country and broad map area over a rolling window. That lets networks
+        be compared with each other without storing anyone's exact location, and keeps storage from growing forever.
+      </li>
+    </ul>
+  </section>
+
+  <section id="s13">
+    <h2>15. Status and Open Problems</h2>
+    <p>
+      Decay Chain is a prototype, released as open source under the MIT license. Taking it to a production release needs testing and analysis
+      from many kinds of expertise.
+    </p>
+
+    <h3>15.1 What exists today</h3>
+    <ul>
+      <li>
+        Smart contracts covering personas and networks, wallet hosting, stamps, the dynamo and point economy, shards and regional pools, the
+        regional tax and leak, founder tokens, elections, themes, boards, account recovery and statistics.
+      </li>
+      <li>An automated test suite. It could use many more tests, and a few areas, such as ranks and quests, are less settled than the rest.</li>
+      <li>A web interface for each type of account, a network dashboard, and guides.</li>
+    </ul>
+
+    <h3>15.2 What is unfinished</h3>
+    <ul>
+      <li>The platform-level administration path, for upgrading contracts and changing platform-wide settings, isn't complete.</li>
+      <li>Some rules exist only in the design so far, such as the network creation fee.</li>
+      <li>Some point types are reserved for later.</li>
+    </ul>
+
+    <h3>15.3 Open problems</h3>
+    <ul>
+      <li>
+        <em>Privacy.</em> A transparent ledger is good for deterring corruption and bad for data protection. Hosts keep identity details
+        off-chain, but on-chain activity is visible to anyone.
+      </li>
+      <li>
+        <em>Regulation.</em> The design depends on local institutions acting in good faith and within the law. How that works across many
+        jurisdictions is still an open question.
+      </li>
+      <li>
+        <em>Economics.</em> The interplay between decay rates, the basic income, the leak and the tax hasn't yet been modelled by economists or
+        tested with real users.
+      </li>
+      <li><em>Cost.</em> Gas makes many actions expensive.</li>
+    </ul>
+
+    <h3>15.4 Future development needs</h3>
+    <ul>
+      <li>Security review of the smart contracts</li>
+      <li>Economic and game-theory analysis</li>
+      <li>Legal and regulatory advice</li>
+      <li>Privacy engineering</li>
+      <li>Interface and experience design</li>
+      <li>Testing and documentation</li>
+    </ul>
+  </section>
+
+  <section id="glossary" class="appendix">
+    <h2>Appendix A. Glossary</h2>
+    <dl>
+      <div><dt>Allocation</dt><dd>Pointing dynamos at causes. Allocated dynamos aren't spent and can be moved at any time.</dd></div>
+      <div><dt>Area of effect</dt><dd>Feeding many causes at once through allocation, instead of casting at each one.</dd></div>
+      <div><dt>Core dynamos</dt><dd>Dynamos a player buys with ETH through a purchase order at the network's exchange rate, with a benefit on top while their purchases are modest next to their basic income.</dd></div>
+      <div><dt>Crowdstream</dt><dd>The model behind Decay Chain: people are paid to direct funding streams toward causes they believe in.</dd></div>
+      <div><dt>Decay chain</dt><dd>One thing decaying into another that also decays. Dynamos decay into points, and points decay too.</dd></div>
+      <div><dt>Dropbox</dt><dd>Where allocations to a target collect until the target picks them up.</dd></div>
+      <div><dt>Dynamo</dt><dd>A player's point generator, the real-world version of a magic meter.</dd></div>
+      <div><dt>Epic stamp</dt><dd>A stamp won by ballot, counted by country, letting a cause receive Epic points.</dd></div>
+      <div><dt>Exchange rate</dt><dd>How many core dynamos each ETH buys. Leads set it, and it fades on its own after each vote. Once it falls far enough, purchases close until leads reopen them.</dd></div>
+      <div><dt>Experience</dt><dd>Points awarded by role-play targets that raise a player's level in a role.</dd></div>
+      <div><dt>Favourite</dt><dd>A target a player has chosen to receive a given kind of point.</dd></div>
+      <div><dt>Founder tokens</dt><dd>Tokens sold after launch that share in the network's revenue.</dd></div>
+      <div><dt>Guild tokens</dt><dd>Tokens passed from registrars through hubs and targets to players, used for ranks.</dd></div>
+      <div><dt>Impact Points</dt><dd>The currency of targets.</dd></div>
+      <div><dt>Laurels</dt><dd>Points of thanks for the people who run the network.</dd></div>
+      <div><dt>Loot</dt><dd>Rewards a player receives from targets, spent before Magic Points.</dd></div>
+      <div><dt>Magic Points</dt><dd>The main player currency, earned by allocating.</dd></div>
+      <div><dt>Network points</dt><dd>Vote points given to committee members abroad, used to elect leads.</dd></div>
+      <div><dt>Persona</dt><dd>Any account: player, entity, target, host, hub or registrar.</dd></div>
+      <div><dt>Purchase order</dt><dd>A declaration to buy core dynamos. It is paid after a short wait and before it expires, and converts in full on payment.</dd></div>
+      <div><dt>Shards</dt><dd>An equal, capped allotment for each verified person, giving a claim on their region's pool.</dd></div>
+      <div><dt>Shard dynamos</dt><dd>Dynamos minted from shard collections, a basic income. A small region's slices are sized as if it had a minimum number of holders, and a deactivated region mints none.</dd></div>
+      <div><dt>Spark stamp</dt><dd>A stamp won by a regional ballot, letting a local project receive Sparks.</dd></div>
+      <div><dt>Stamp</dt><dd>A hub's certification that lets a target receive a special point type.</dd></div>
+      <div><dt>Theme</dt><dd>A region, point type or role, approved by the leads.</dd></div>
+      <div><dt>Voxels</dt><dd>Points that fund role-play targets, which pass them on to players who take part.</dd></div>
+    </dl>
+  </section>
+
+</div>
+</body>
+</html>
